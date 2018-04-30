@@ -5,7 +5,7 @@ This guide will describe how to interact with the Smell PGH API to request smell
 All smell reports that are submitted are accessible in the API. As a quick demo, the following request will return all smell reports from 2016 with smell values 4 or higher:
 
 ```
-curl localhost/api/v2/smell_reports?smell_value=4,5&start_time=1451606400&end_time=1483228800
+curl https://api.smellpittsburgh.org/api/v2/smell_reports?smell_value=4,5&start_time=1451606400&end_time=1483228800
 ```
 
 The returned result will look something like:
@@ -30,10 +30,10 @@ The returned result will look something like:
 If you are only interested in reports that belong to a specific Region or were submitted by a particular Client, you can use the `region_ids` and `client_ids` parameters. To see an index of available Regions and Clients, you can access their respective API endpoints.
 
 ```
-curl localhost/api/v2/clients
+curl https://api.smellpittsburgh.org/api/v2/clients
 ```
 ```
-curl localhost/api/v2/regions
+curl https://api.smellpittsburgh.org/api/v2/regions
 ```
 
 For other parameters for filtering smell report results, visit the [Smell PGH API](Smell-PGH-API) page.
@@ -49,7 +49,7 @@ A MapMarker represents a location that may be relevant to be drawn on a map alon
 To see all map markers for a Region, use the API endpoint (using Allegheny County id=1 as an example):
 
 ```
-curl localhost/api/v2/regions/1/map_markers
+curl https://api.smellpittsburgh.org/api/v2/regions/1/map_markers
 ```
 
 
@@ -67,5 +67,5 @@ Every submitted smell report is associated with an authorized Client, which is i
 ```
 
 ```
-curl -X POST localhost/api/v2/smell_reports -d @params.json
+curl -X POST https://api.smellpittsburgh.org/api/v2/smell_reports -d @params.json
 ```
